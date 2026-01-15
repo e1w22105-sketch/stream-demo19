@@ -1,0 +1,772 @@
+/* ====================
+   neutral theme
+   ==================== */
+:root {
+  --bg: #f4f5f7;
+  --text: #2b2b2b;
+  --muted: #6f6f6f;
+  --border: #e2e4e8;
+  --card: #ffffff;
+  --info-bg: #eef0f3;
+  --btn-bg: #2b2b2b;
+  --btn-text: #ffffff;
+  --font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+body {
+    background-color: #fffef2;
+    font-family: var(--font-family); /* 全体に適用 */
+    -webkit-font-smoothing: antialiased; /* 文字を滑らかに */
+}
+
+/* ページ全体のフォントを上書き */
+input, button, select, textarea, .speech-bubble, .speech-bubble-ref {
+    font-family: var(--font-family) !important;
+}
+/* ==================== 
+   iOS特有のスタイルのリセット
+   ==================== */
+input, select {
+    -webkit-appearance: none; /* iOS特有の内側の影や丸みを消す */
+    appearance: none;
+    border-radius: 0;
+}
+
+/* ====================
+   base
+   ==================== */
+body {
+    background-color: #fffef2; /* ベースの色 */
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* 紙の質感画像だけを指定 */
+    background-image: url('assets/paper-texture.webp');
+    background-size: 512px 512px;
+    background-repeat: repeat;
+    /* ここで濃さを調整（0.3なら30%の濃さで重ねる） */
+    opacity: 0.8; 
+    /* 乗算を指定 */
+    mix-blend-mode: multiply;
+    pointer-events: none; /* クリックを邪魔しない */
+    z-index: 1;
+}
+
+/* 方眼SVGはbody側に入れる */
+body {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%23fffef2" width="100" height="100"/><g stroke="%236f6f6f" stroke-width="1.5" stroke-dasharray="1,4"><line x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="0" x2="0" y2="100"/></g></svg>');
+    background-size: 50px 50px;
+}
+
+main {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+}
+
+/* ====================
+   cover
+   ==================== */
+.cover {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden; /* モヤたろうのはみ出しをカット */
+    text-align: center;
+}
+
+.cover-logo {
+    display: block;
+    margin: 200px auto 40px; /* 上に余白、下にボタンとの間隔 */
+    max-width: 250px;
+    height: auto;
+}
+
+/* --- ボタン共通：すりガラス × ぷるぷる質感（修正点） --- */
+button {
+    position: relative;
+    flex: 1;
+    padding: 12px 24px;
+    border-radius: 50px; 
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.4); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #555 !important;    /* #444より少しだけ明るくして背景に馴染ませる */
+    font-weight: 500;         /* bold(700)を500に落として、存在感を引く */
+    letter-spacing: 0.03em;   /* ほんの少し文字間を広げるとスッキリ見えます */
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    outline: none;
+}
+
+button:active {
+    transform: scale(0.92);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+/* --- STARTボタン個別調整（修正点） --- */
+#startBtn {
+    display: inline-block;
+    background: rgba(209, 233, 255, 0.5); 
+    border: 1px solid rgba(209, 233, 255, 0.7);
+    padding: 12px 60px;
+    font-size: 1.2rem;
+    pointer-events: auto !important;
+}
+
+/* --- 下部のキャラクター・コンテナ --- */
+.char-container-bottom {
+    position: absolute;
+    bottom: -80px;      /* 切れる位置をここで微調整（-100pxなど） */
+    left: 0;            /* 必ず 0 にする */
+    width: 100%;
+    z-index: 5;
+    pointer-events: none;
+    /* overflow: visible; はそのままでOK */
+}
+
+/* --- 吹き出し：左寄せデザイン --- */
+.speech-bubble-ref {
+    background: rgba(255, 255, 255, 0.9);
+    border: 0.8px solid #ddd;
+    border-radius: 40px;
+    padding: 15px 25px;
+    display: block;        /* inline-blockから変更 */
+    width: fit-content;    /* 文字量に合わせる */
+    max-width: 80%;
+    
+    /* 左寄せの配置調整 */
+    margin-left: 20px;     /* 左端からの距離 */
+    margin-bottom: -15px;  /* キャラクターとの重なり具合 */
+    
+    color: #555;              /* 文字色を少し淡く */
+    font-weight: 600;         /* boldから一段階落とす */
+    font-size: 1rem;          /* 1.1remから1remへ。可読性は十分保てます */
+    position: relative;
+    z-index: 10;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+}
+
+.speech-bubble-ref.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 1. 外側の三角（枠線になる部分） */
+.speech-bubble-ref::after {
+    content: "";
+    position: absolute;
+    /* 本体の枠線(1px)の上に重なるように、配置を少し上に(数値は調整してください) */
+    bottom: -15px; 
+    left: 40px;
+    width: 21.6px;
+    height: 18px;
+    background: #ddd; /* 枠線の色 */
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%);
+    z-index: 1;
+}
+
+/* 2. 内側の三角（白く塗って中を抜く部分） */
+.speech-bubble-ref::before {
+    content: "";
+    position: absolute;
+    /* 外側の三角よりさらに「1px」上に配置するのが最大のポイントです */
+    /* これにより本体の枠線を白く塗りつぶして「消す」ことができます */
+    bottom: -13px; 
+    left: 41px;
+    width: 20px;
+    height: 16px;
+    background: white;
+    z-index: 2; /* 枠線より上にくるように */
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%);
+}
+
+/* --- モヤたろう：左寄せ・サイズ適正化 --- */
+.char-visual-large img {
+    width: 120vw;         /* 画面の幅の70%に設定（大きすぎる場合はここを60vwなどに下げてください） */
+    max-width: 500px;    /* PCなどの大きな画面でもこれ以上大きくならないよう制限 */
+    height: auto;
+    display: block;
+
+    /* 左寄せの設定 */
+    position: relative;
+    left: 0;             /* 左端に配置 */
+    transform: none;     /* 中央寄せ用の命令を解除 */
+    margin-left: 0;      /* 余計な余白をカット */
+}
+
+/* ==================== 
+   入力欄・セレクトボックス（ノートの下線風）
+   ==================== */
+/* 1. ロゴのサイズ */
+.mini-logo-top {
+    width: 150px; 
+    height: auto;
+    margin-bottom: 10px;
+}
+
+/* 4. スタンプナビゲーションの配置（ノートの上に浮かせる） */
+.notebook-nav {
+    position: absolute;
+    top: 15px; /* ロゴの横あたりに配置 */
+    right: 15px;
+    display: flex;
+    gap: 8px;
+    z-index: 100;
+}
+
+/* スタンプボタンの見た目（枠線をなくし、記号的にする） */
+.stamp-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+
+.stamp-emoji {
+    font-size: 1.2rem;
+    background: #fff; /* 白い円形にする */
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* 軽い影で浮かせる */
+    margin-bottom: 2px;
+}
+
+.stamp-btn.active .stamp-emoji {
+    background: #ffc7db; /* アクティブ時は色をつける */
+    transform: translateY(2px);
+    box-shadow: none;
+}
+.form-content input, 
+.particle-select {
+    background: transparent !important; /* 白い背景を強制的に消す */
+    border: none !important;
+    border-bottom: 1.2px solid #dcdcdc !important; /* 下線のみ */
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: inherit;
+    font-size: 1rem; /* 「が」のサイズに合わせる */
+    color: #555;              /* #333より少し柔らかいグレーに */
+}
+
+/* 「どこ」の入力欄を横いっぱいに広げる */
+.moya-input-main {
+    flex: 1; 
+    min-width: 0;
+}
+
+/* 助詞セレクトボックスの修正 */
+.particle-select {
+    width: auto !important;
+    min-width: 45px; /* 矢印の分、少し幅を広げる */
+    text-align: center;
+    cursor: pointer;
+    
+    /* ノートに馴染む薄い黄色を背景に（選択できる場所だと認識させる） */
+    background-color: rgba(165, 255, 196, 0.4) !important; 
+    border: none !important;
+    border-bottom: 1.5px solid #5efa75 !important; /* 下線を少し強調 */
+    border-radius: 4px 4px 0 0 !important;
+    
+    /* 下向きの小さな矢印を追加 */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="%23888888" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>') !important;
+    background-repeat: no-repeat !important;
+    background-position: right 2px center !important; /* 右端に配置 */
+    background-size: 10px !important;
+    
+    padding: 4px 14px 4px 4px !important; /* 右側に矢印用のスペースを確保 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* クリック（ホバー）した時に少し濃くする */
+.particle-select:hover {
+    background-color: rgba(250, 218, 94, 0.4) !important;
+}
+
+/* 助詞「が」のデザインを統一 */
+.moya-particle {
+    font-size: 1rem;
+    color: #333;
+    border-bottom: 1.5px solid #c6c7c6; /* 「が」の下にも線を引くと高さが揃います */
+    padding: 4px 0;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* 行全体の調整 */
+.inline-row {
+    display: flex;
+    align-items: flex-end; /* 下線の位置を揃える */
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+
+/* 「からモヤっとした！」のスタイル */
+.moya-suffix {
+    text-align: right;
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: -5px; /* 「どうした」の入力欄に近づける */
+    padding-right: 5px;
+}
+
+/* アイコン画像のサイズと位置調整 */
+.input-icon-img {
+    width: 24px;   /* アイコンの横幅（お好みで調整してください） */
+    height: 24px;  /* アイコンの高さ */
+    margin-right: 8px; /* 入力欄との隙間 */
+    vertical-align: middle; /* 入力欄と高さを合わせる */
+    object-fit: contain;
+}
+
+/* 入力行の揃えを調整 */
+.input-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px; /* 行間の調整 */
+}
+
+
+/* ==================== 
+   スライダー
+   ==================== */
+.controls-area {
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* 2. スライダー本体のカスタマイズ */
+input[type="range"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px; /* 画像のような少し太めのバー */
+    background-color: #e0e0e0; 
+    /* 侵食する色の設定*/
+    background-image: linear-gradient(#d5bcff, #dcc3ff);
+    /* 最初は幅0%にしておく */
+    background-size: 0% 100%; 
+    background-repeat: no-repeat;
+    border-radius: 10px;
+    outline: none;
+    margin: 0;
+    transition: background-size 0.2s ease; /* 侵食がなめらかに見えるように */
+}
+
+/* つまみ */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 22px;
+    width: 22px;
+    background: #e4b7ff;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+/* 目盛りラベルの調整 */
+.level-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* ボタン：グループのレイアウト（修正点） */
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* インプットページの「ほどく」ボタン専用（修正点） */
+.controls-area .button-group button {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.4); 
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.small-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ====================
+   menu
+   ==================== */
+.menu-btn {
+  font-size: 1.4rem;
+  background: none;
+  border: none;
+  color: var(--text);
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+}
+
+.menu {
+  position: fixed;
+  top: 48px;
+  right: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  z-index: 100;
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  padding: 6px;
+  margin: 0;
+  backdrop-filter: none; /* メニュー内のボタンはすりガラスを無効化 */
+  border: none;
+  box-shadow: none;
+}
+
+/* ====================
+   animations
+   ==================== */
+.pop {
+  animation: popin 0.35s ease-out;
+}
+
+@keyframes popin {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ====================
+   responsive
+   ==================== */
+@media (max-width: 480px) {
+  main {
+    max-width: 95%;
+    padding: 12px;
+  }
+
+  input,
+  select {
+    font-size: 0.9rem;
+    padding: 6px;
+  }
+
+  button {
+    font-size: 0.95rem;
+  }
+
+  h1 {
+    font-size: 1.2rem;
+  }
+}
+
+/* --- 結果ページのボタン個別調整（修正点） --- */
+.result-actions button:last-child {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* --- thought animation, guide character, speech bubble 等（変更なし） --- */
+/* 省略部分（元のコードをそのまま継続） */
+
+.thought-layer { position: fixed; inset: 0; z-index: 1; pointer-events: auto; }
+
+.cover .thought-set { pointer-events: auto; }
+
+.thought-wrap { position: absolute; animation: drift linear infinite; }
+
+.thought { display: block; width: 100%; transition: transform 0.3s; }
+
+.thought.pop { transform: scale(1.3); }
+
+@keyframes drift { from { transform: translateX(var(--start-x)); } to { transform: translateX(var(--end-x)); } }
+
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0px); } }
+
+.thought-set { position: absolute; cursor: pointer; animation: float 6s ease-in-out infinite; transform-style: preserve-3d; }
+
+.thought-set img { width: 120px; display: block; backface-visibility: hidden; transition: transform 0.6s ease, opacity 0.4s ease; }
+
+.thought-set .after { position: absolute; top: 0; left: 0; transform: rotateY(180deg); opacity: 0; }
+
+.thought-set.flipped .before { transform: rotateY(180deg); opacity: 0; }
+
+.thought-set.flipped .after { transform: rotateY(0deg); opacity: 1; }
+
+.thought-set:active { transform: scale(0.96); }
+
+.thought-set.flipped { animation-play-state: paused; } 
+
+.char-container { display: block; margin: 20px 0 60px 0; width: 100%; position: relative; }
+
+.char-visual { position: absolute; width: 150px; height: auto; bottom: -80px; right: -15px; z-index: 3; }
+
+.char-visual img { width: 100%; height: auto; display: block; }
+
+.floating { animation: float-char 3s ease-in-out infinite; }
+
+@keyframes float-char { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* --- 既存の吹き出し：トーンを統一して修正 --- */
+.speech-bubble {
+    margin: 80px auto 10px; 
+    width: 85%; 
+    max-width: 300px; 
+    box-sizing: border-box; 
+    background: rgba(255, 255, 255, 0.9); /* 少し透け感を出してなじませる */
+    
+    /* 枠線を細く、色を優しく (#ccc系に統一) */
+    border: 0.8px solid #ddd; 
+    
+    padding: 15px 20px; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* 影を少し薄く */
+    
+    /* 文字の存在感を抑える */
+    color: #555;            /* 真っ黒を避ける */
+    font-weight: 500;       /* bold(700)から500へ落としてスッキリ */
+    font-size: 1rem;
+    
+    position: relative; 
+    z-index: 10; 
+    opacity: 0; 
+    transform: translateY(10px); 
+    transition: opacity 0.5s ease, transform 0.5s ease; 
+}
+
+.speech-bubble.show { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+/* 吹き出しのしっぽ（共通設定） */
+.speech-bubble::before, 
+.speech-bubble::after { 
+    content: ""; 
+    position: absolute; 
+    bottom: -11px; 
+    right: 25px; 
+    border-style: solid; 
+    border-width: 11px 9px 0 9px; /* 線に合わせて少しだけ小さく調整 */
+}
+
+/* しっぽの枠線 */
+.speech-bubble::before { 
+    /* 枠線の色と合わせる */
+    border-color: #ddd transparent transparent transparent; 
+}
+
+/* しっぽの内側（本体とつながる部分） */
+.speech-bubble::after { 
+    bottom: -10px; /* 1pxの差にして、上辺の線を消してつなげる */
+    border-color: #ffffff transparent transparent transparent; 
+}
+
+.result { 
+    font-family: "Yu Mincho", "MS Mincho", serif; font-size: 
+    1rem; line-height: 1.8; padding: 12px 20px; 
+    margin-bottom: 12px; background: rgba(255, 255, 255, 0.7); 
+    border-left: 3px solid var(--btn-bg); 
+    border-radius: 0 8px 8px 0; transition: all 0.3s;
+}
+
+.disclaimer { 
+    font-size: 0.7rem; color: #999; text-align: center; 
+    margin-bottom: 20px; letter-spacing: 0.1em; 
+}
+
+.thought-bubble-wrapper {
+    position: relative;
+    width: 92%;           /* 少しだけ幅を広げて安定させる */
+    max-width: 380px;
+    margin: 0 auto;
+    
+    /* 修正ポイント：paddingで高さを確保し、背景としてSVGを指定 */
+    padding: 60px 40px 80px; 
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    /* 背景画像として設定（これが一番ズレない） */
+    background-image: url('assets/fuki_back.svg');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* 元の img タグは非表示にするか、CSSを無効化 */
+.bubble-bg {
+    display: none; /* 背景画像方式に切り替えたので不要 */
+}
+
+/* フォーム内容の微調整 */
+.form-content {
+    width: 100%;
+    z-index: 2;
+}
+
+.bubble-bg { 
+    position: absolute; inset: 0; z-index: -1; object-fit: fill; 
+}
+
+.form-content { 
+    width: 100%; display: flex; flex-direction: column; gap: 6px; 
+}
+
+.form-content input, .form-content select { 
+    width: 100%; 
+    font-size: clamp(0.75rem, 3.5vw, 0.9rem); padding: 8px; 
+    border-radius: 6px; border: 1px solid rgba(0,0,0,0.1); 
+    background: rgba(255, 255, 255, 0.9); box-sizing: border-box; 
+}
+
+.input-icon { font-size: 0.9rem; min-width: 20px; }
+
+/* ==================== 
+   結果ページの吹き出し（変更なし）
+   ==================== */
+.thought-bubble-result {
+    background-color: #e1fffb; 
+    background-image: url('assets/paper-texture.webp'); 
+    background-blend-mode: multiply; 
+    background-size: 250px 250px;
+    background-repeat: repeat;
+    position: relative;
+    min-height: 150px;
+    width: 85%;
+    margin: 40px auto 20px;
+    padding: 35px 25px 55px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: "Yuji Syuku", serif;
+    font-size: 1.2rem;
+    color: #333;
+    line-height: 1.7;
+    border-radius: 2px;
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #e1fffb;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(10px) rotate(-1deg);
+    transition: all 0.4s ease;
+}
+
+.thought-bubble-result.show {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg);
+}
+
+.thought-bubble-result::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 80px;
+    height: 25px;
+    background: rgba(173, 216, 230, 0.5);
+    box-shadow: 0 0 2px rgba(0,0,0,0.1);
+    z-index: 2;
+}
+
+.fav-btn-stamp {
+    position: absolute;
+    right: 15px;
+    bottom: 12px;
+    font-size: 2rem !important;
+    color: #f57450 !important;
+    background: none !important;
+    border: none !important;
+    cursor: pointer;
+    transform: rotate(12deg);
+    transition: transform 0.2s ease;
+    backdrop-filter: none; /* スタンプにはぼかし不要 */
+    box-shadow: none;
+}
+
+.fav-btn-stamp:active {
+    transform: scale(1.2);
+}
+
+.marker {
+    background: linear-gradient(transparent 60%, rgba(245, 255, 140, 0.6) 60%);
+    display: inline;
+    padding: 0 2px;
+}
+
+/* 強制的にアイコンを見えるようにする設定 */
+.input-icon-img {
+    display: inline-block !important;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important; /* 潰れ防止 */
+    visibility: visible !important;
+    position: relative;
+    z-index: 10; /* 白い背景より上に出す */
+}
+
+/* 入力欄の背景を少し透明にしてアイコンを見えやすくする */
+.form-content input {
+    background: transparent !important; 
+}
